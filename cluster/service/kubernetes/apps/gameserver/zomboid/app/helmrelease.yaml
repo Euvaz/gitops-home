@@ -25,7 +25,7 @@ spec:
           main:
             image:
               repository: ghcr.io/renegade-master/zomboid-dedicated-server
-              tag: 2.5.0@sha256:5e3479ea2ef66a4f14686fd3abc3286cf31a82c0e37f737b4b5976ff37da9951
+              tag: 3.0.0@sha256:afe94f8dbc81e4ee1837f750ea36faadc3285b85f8d47840845a806cecabf68c
             probes:
               liveness:
                 enabled: false

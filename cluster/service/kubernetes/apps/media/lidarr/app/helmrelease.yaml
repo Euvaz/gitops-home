@@ -57,7 +57,7 @@ spec:
       main:
         className: internal
         annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-production"
+          cert-manager.io/cluster-issuer: "internal-ca"
           gethomepage.dev/enabled: "true"
           gethomepage.dev/name: "Lidarr"
           gethomepage.dev/group: "Media Automation"

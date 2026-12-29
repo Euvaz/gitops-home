@@ -50,7 +50,7 @@ spec:
       dashboard:
         ingressClassName: internal
         annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-production"
+          cert-manager.io/cluster-issuer: "internal-ca"
           gethomepage.dev/enabled: "true"
           gethomepage.dev/name: "Ceph"
           gethomepage.dev/group: "Storage"

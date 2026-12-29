@@ -4,6 +4,8 @@ kind: Secret
 metadata:
   name: radarr-restic-secret
   namespace: media
+data:
+  ca.crt: "${SECRET_INTERNAL_CA_CERT}"
 stringData:
   RESTIC_REPOSITORY: "${SECRET_VOLSYNC_RESTIC_REPOSITORY}/radarr"
   RESTIC_PASSWORD: "${SECRET_VOLSYNC_RESTIC_PASSWORD}"
@@ -23,6 +25,9 @@ spec:
     copyMethod: Snapshot
     pruneIntervalDays: 10
     repository: radarr-restic-secret
+    customCA:
+      secretName: radarr-restic-secret
+      key: ca.crt
     cacheCapacity: 2Gi
     volumeSnapshotClassName: csi-ceph-blockpool
     storageClassName: ceph-block

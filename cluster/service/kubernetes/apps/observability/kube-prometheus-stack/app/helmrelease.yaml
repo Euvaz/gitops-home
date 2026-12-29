@@ -56,7 +56,7 @@ spec:
         pathType: Prefix
         ingressClassName: internal
         annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-production"
+          cert-manager.io/cluster-issuer: "internal-ca"
           gethomepage.dev/enabled: "true"
           gethomepage.dev/name: "Alertmanager"
           gethomepage.dev/group: "Observability"
@@ -110,7 +110,7 @@ spec:
         pathType: Prefix
         ingressClassName: internal
         annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-production"
+          cert-manager.io/cluster-issuer: "internal-ca"
           gethomepage.dev/enabled: "true"
           gethomepage.dev/name: "Prometheus"
           gethomepage.dev/group: "Observability"

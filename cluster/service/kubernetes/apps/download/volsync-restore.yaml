@@ -9,5 +9,8 @@ spec:
     manual: restore-once
   restic:
     repository: qbittorrent-restic-secret
+    customCA:
+      secretName: qbittorrent-restic-secret
+      key: ca.crt
     destinationPVC: qbittorrent-config-v1
     copyMethod: Direct

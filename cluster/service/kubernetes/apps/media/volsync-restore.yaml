@@ -9,6 +9,9 @@ spec:
     manual: restore-once
   restic:
     repository: jellyfin-restic-secret
+    customCA:
+      secretName: jellyfin-restic-secret
+      key: ca.crt
     destinationPVC: jellyfin-config
     copyMethod: Direct
 ---
@@ -22,6 +25,9 @@ spec:
     manual: restore-once
   restic:
     repository: lidarr-restic-secret
+    customCA:
+      secretName: lidarr-restic-secret
+      key: ca.crt
     destinationPVC: lidarr-config-v1
     copyMethod: Direct
 ---
@@ -35,6 +41,9 @@ spec:
     manual: restore-once
   restic:
     repository: navidrome-restic-secret
+    customCA:
+      secretName: navidrome-restic-secret
+      key: ca.crt
     destinationPVC: navidrome-config-v1
     copyMethod: Direct
 ---
@@ -48,6 +57,9 @@ spec:
     manual: restore-once
   restic:
     repository: prowlarr-restic-secret
+    customCA:
+      secretName: prowlarr-restic-secret
+      key: ca.crt
     destinationPVC: prowlarr-config-v1
     copyMethod: Direct
 ---
@@ -61,6 +73,9 @@ spec:
     manual: restore-once
   restic:
     repository: radarr-restic-secret
+    customCA:
+      secretName: radarr-restic-secret
+      key: ca.crt
     destinationPVC: radarr-config-v1
     copyMethod: Direct
 ---
@@ -74,6 +89,9 @@ spec:
     manual: restore-once
   restic:
     repository: recyclarr-restic-secret
+    customCA:
+      secretName: recyclarr-restic-secret
+      key: ca.crt
     destinationPVC: recyclarr-config-v1
     copyMethod: Direct
 ---
@@ -87,5 +105,8 @@ spec:
     manual: restore-once
   restic:
     repository: sonarr-restic-secret
+    customCA:
+      secretName: sonarr-restic-secret
+      key: ca.crt
     destinationPVC: sonarr-config-v1
     copyMethod: Direct

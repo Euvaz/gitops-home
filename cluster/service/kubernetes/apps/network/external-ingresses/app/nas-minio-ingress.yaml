@@ -5,7 +5,7 @@ metadata:
   name: nas-minio-api
   namespace: network
   annotations:
-    cert-manager.io/cluster-issuer: "letsencrypt-production"
+    cert-manager.io/cluster-issuer: "internal-ca"
 spec:
   ingressClassName: external
   rules:

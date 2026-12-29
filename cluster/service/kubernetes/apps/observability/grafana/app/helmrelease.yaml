@@ -111,7 +111,7 @@ spec:
       enabled: true
       ingressClassName: external
       annotations:
-        cert-manager.io/cluster-issuer: "letsencrypt-production"
+        cert-manager.io/cluster-issuer: "internal-ca"
         external-dns/is-public: "true"
         gethomepage.dev/enabled: "true"
         gethomepage.dev/name: "Grafana"

@@ -9,7 +9,7 @@ metadata:
 spec:
   ingressClassName: external
   rules:
-    - host: &host-api "s3.scialytic.services"
+    - host: &host-api "s3.${SECRET_DOMAIN}"
       http:
         paths:
           - backend:

@@ -23,7 +23,7 @@ spec:
           main:
             image:
               repository: ghcr.io/requarks/wiki
-              tag: "2.5.318"
+              tag: "3.14.0"
               pullPolicy: IfNotPresent
             env:
               TZ: ${TIMEZONE}

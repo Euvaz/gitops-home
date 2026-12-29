@@ -10,7 +10,7 @@ spec:
     spec:
       interval: 15m
       chart: grafana
-      version: 10.5.15
+      version: 15.7.1
       sourceRef:
         kind: HelmRepository
         name: grafana
@@ -33,7 +33,7 @@ spec:
       GF_LOG_FILTERS: rendering:debug
       GF_PANELS_DISABLE_SANITIZE_HTML: true
       GF_SECURITY_ALLOW_EMBEDDING: true
-      GF_SECURITY_COOKIE_SAMESITE: grafana
+      GF_SECURITY_COOKIE_SAMESITE: lax
     envValueFrom:
       GF_DATABASE_NAME:
         secretKeyRef:
@@ -103,9 +103,6 @@ spec:
         searchNamespace: ALL
     plugins:
       - grafana-clock-panel
-      - grafana-piechart-panel
-      - grafana-worldmap-panel
-      - natel-discrete-panel
       - pr0ps-trackmap-panel
       - vonage-status-panel
     serviceMonitor:

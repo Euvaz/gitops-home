@@ -61,27 +61,18 @@ spec:
             port: *port-bt
             protocol: TCP
             targetPort: *port-bt
-    ingress:
+    route:
       main:
-        className: internal
-        annotations:
-          cert-manager.io/cluster-issuer: "internal-ca"
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: "qBittorrent"
-          gethomepage.dev/group: "Downloaders"
-          gethomepage.dev/icon: "qbittorrent"
-          gethomepage.dev/description: "qBittorrent BitTorrent client."
-        hosts:
-          - host: &host "qb.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: qbittorrent-tls
+        hostnames:
+          - "qb.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     persistence:
       config:
         existingClaim: qbittorrent-config-v1

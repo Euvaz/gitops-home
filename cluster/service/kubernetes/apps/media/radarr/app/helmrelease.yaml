@@ -53,27 +53,18 @@ spec:
         ports:
           http:
             port: *port
-    ingress:
+    route:
       main:
-        className: internal
-        annotations:
-          cert-manager.io/cluster-issuer: "internal-ca"
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: "Radarr"
-          gethomepage.dev/group: "Media Automation"
-          gethomepage.dev/icon: "radarr"
-          gethomepage.dev/description: "A fork of Sonarr to work with movies à la Couchpotato."
-        hosts:
-          - host: &host "radarr.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: radarr-tls
+        hostnames:
+          - "radarr.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     persistence:
       config:
         existingClaim: radarr-config-v1

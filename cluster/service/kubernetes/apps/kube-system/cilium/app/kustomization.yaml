@@ -5,6 +5,7 @@ namespace: kube-system
 resources:
   - ./cilium-l2.yaml
   - ./helmrelease.yaml
+  - ./hubble-route.yaml
 configMapGenerator:
   - name: cilium-helm-values
     files:

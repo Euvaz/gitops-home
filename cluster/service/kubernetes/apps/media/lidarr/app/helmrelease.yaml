@@ -53,27 +53,18 @@ spec:
         ports:
           http:
             port: *port
-    ingress:
+    route:
       main:
-        className: internal
-        annotations:
-          cert-manager.io/cluster-issuer: "internal-ca"
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: "Lidarr"
-          gethomepage.dev/group: "Media Automation"
-          gethomepage.dev/icon: "lidarr"
-          gethomepage.dev/description: "Looks and smells like Sonarr but made for music."
-        hosts:
-          - host: &host "lidarr.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: lidarr-tls
+        hostnames:
+          - "lidarr.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     persistence:
       config:
         existingClaim: lidarr-config-v1

@@ -27,6 +27,7 @@ metadata:
     substitution.flux.home.arpa/enabled: "true"
 spec:
   dependsOn:
+    - name: cluster-apps-gateway-api-crds
     - name: cluster-apps-grafana-db
   path: ./cluster/service/kubernetes/apps/observability/grafana/app
   prune: true

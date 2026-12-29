@@ -1,0 +1,13 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: internal-wildcard
+  namespace: network
+spec:
+  secretName: internal-wildcard-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: internal-ca
+  dnsNames:
+    - "*.${SECRET_DOMAIN}"

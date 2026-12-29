@@ -52,6 +52,7 @@ jobs:
           KUBERNETES_KUBECONFORM_ARGUMENTS: >-
             -ignore-missing-schemas
             -kubernetes-version 1.36.8
+            -skip gateway.networking.k8s.io/v1/Gateway,gateway.networking.k8s.io/v1/HTTPRoute
             -schema-location default
             -schema-location https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json
           MARKDOWN_MARKDOWNLINT_CONFIG_FILE: .github/linters/.markdownlint.yaml

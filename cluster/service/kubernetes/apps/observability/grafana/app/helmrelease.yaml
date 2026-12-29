@@ -107,21 +107,14 @@ spec:
       - vonage-status-panel
     serviceMonitor:
       enabled: true
-    ingress:
-      enabled: true
-      ingressClassName: internal
-      annotations:
-        cert-manager.io/cluster-issuer: "internal-ca"
-        gethomepage.dev/enabled: "true"
-        gethomepage.dev/name: "Grafana"
-        gethomepage.dev/group: "Observability"
-        gethomepage.dev/icon: "grafana"
-        gethomepage.dev/description: "The open-source platform for monitoring and observability."
-      hosts:
-        - &host "grafana.${SECRET_DOMAIN}"
-      tls:
-        - hosts:
-            - *host
-          secretName: grafana-tls
+    route:
+      main:
+        enabled: true
+        hostnames:
+          - "grafana.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
     persistence:
       enabled: false

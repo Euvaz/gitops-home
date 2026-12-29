@@ -55,22 +55,6 @@ spec:
             enabled: true
       ui:
         enabled: true
-        ingress:
-          enabled: true
-          className: internal
-          annotations:
-            cert-manager.io/cluster-issuer: "internal-ca"
-            gethomepage.dev/enabled: "true"
-            gethomepage.dev/name: "Hubble"
-            gethomepage.dev/group: "Observability"
-            gethomepage.dev/icon: "cilium"
-            gethomepage.dev/description: "Network, Service & Security Observability for Kubernetes using eBPF."
-          hosts:
-            - &host "hubble.${SECRET_DOMAIN}"
-          tls:
-            - hosts:
-                - *host
-              secretName: hubble-tls
         rollOutPods: true
     operator:
       prometheus:

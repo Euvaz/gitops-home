@@ -9,22 +9,20 @@ machine:
         key: ""
     certSANs: []
     kubelet:
-        image: ghcr.io/siderolabs/kubelet:v1.33.4
+        image: ghcr.io/siderolabs/kubelet:v1.36.8
         defaultRuntimeSeccompProfileEnabled: true
         disableManifestsDirectory: true
     network: {}
     install:
         disk: /dev/nvme0n1
-        image: ghcr.io/siderolabs/installer:v1.10.7
+        image: factory.talos.dev/metal-installer/4b3cd373a192c8469e859b7a0cfbed3ecc3577c4a2d346a37b0aeff9cd17cdb0:v1.14.9
         wipe: false
     registries: {}
     features:
-        rbac: true
         stableHostname: true
-        apidCheckExtKeyUsage: true
         diskQuotaSupport: true
         kubePrism:
-            enabled: null
+            enabled: true
             port: 7445
         hostDNS:
             enabled: true
@@ -51,8 +49,7 @@ cluster:
             service: {}
 sops:
     age:
-        - recipient: age13srthcdyr08hp7w5xvezn5fex4p5kw7tky2pnrfef2u4j3uqsqgqwak9gc
-          enc: |
+        - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
             YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBIcHNaMm0wZXRHaE5LY1hM
             a1hLdDlkWnBCanNQdjc1a1IwaGY0dXgvb0RVCmxFTFNTOERoaDFmRkFSWXZrdWIx
@@ -60,7 +57,8 @@ sops:
             M3M2OVRtMEw3U0dNRmYwR1RzL2tVVGMK/ohVcAP9o69ZM7IGfFk9q8Ry6V1+jfXa
             icP4QKFcYNYjCvGHyBhCxe+WEhKBXHSajNbBh+4eYwXwlh0iJ87QAw==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2025-08-29T04:59:20Z"
-    mac: ENC[AES256_GCM,data:z/G41CWnhHSoqc2d/BwK2j0CAk9dwvTBhn1y78y166nVZoyn0KeqPHt8miy6FTMcvf9K6kV6EQKa/LYs5zkIievKTwyiz8/fgE0Sd5AELJOChCaflkK1RbzHTlP3cdS38Dd5RsiwuFMd9esAZMdJ73C3v4BOoad3HH86/+0PLKg=,iv:t218fUFqiXBv/1Y8vmqH6/DrGfp46AdtsyPLDnmtGRY=,tag:DB+eQ3p2VnDOpE62ZGHwpw==,type:str]
+          recipient: age13srthcdyr08hp7w5xvezn5fex4p5kw7tky2pnrfef2u4j3uqsqgqwak9gc
     encrypted_regex: secrets?|crt|key|token|serviceAccount
+    lastmodified: "2026-12-29T21:12:06Z"
+    mac: ENC[AES256_GCM,data:9zWcMaem/m+M0m16UrSZMnf8JQ6ChXvaD067lK+3mrAfmRo2stpy4qgCyvvr9UPl4FK5j0pHKjKEgxjpzGvsEECW9LC1pJ0rgWBrBPCxKHNj1KDi+vaMWdUOO2EC8+Z2a73KpyXPRIBIBk3/UnJ4jh40uFXMtyCBPgT7cvBO4y0=,iv:II6e8z2ZIvHWo7GndVjgNLPNHeUG9DJCg7zCMfLaaqc=,tag:0RbjmKJqyfokl4O+Q8rjPw==,type:str]
     version: 3.10.2

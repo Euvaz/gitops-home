@@ -14,7 +14,7 @@ Effectively, this GitHub repository is the heart of my cluster.
 
 ## 🧩 Core components
 
-- **Networking**: [Cilium](https://cilium.io/), [CoreDNS](https://coredns.io/), and an NGINX ingress controller
+- **Networking**: [Cilium](https://cilium.io/) with [Gateway API](https://gateway-api.sigs.k8s.io/), and [CoreDNS](https://coredns.io/)
 - **Certificates**: [cert-manager](https://cert-manager.io/)
 - **Storage**: [Rook-Ceph](https://rook.io/)
 - **Backups**: [VolSync](https://volsync.readthedocs.io/) with [restic](https://restic.net/)

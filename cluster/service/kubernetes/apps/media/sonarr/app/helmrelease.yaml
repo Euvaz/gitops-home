@@ -53,27 +53,18 @@ spec:
         ports:
           http:
             port: *port
-    ingress:
+    route:
       main:
-        className: internal
-        annotations:
-          cert-manager.io/cluster-issuer: "internal-ca"
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: "Sonarr"
-          gethomepage.dev/group: "Media Automation"
-          gethomepage.dev/icon: "sonarr"
-          gethomepage.dev/description: "Smart PVR for newsgroup and bittorrent users."
-        hosts:
-          - host: &host "sonarr.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: sonarr-tls
+        hostnames:
+          - "sonarr.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     persistence:
       config:
         existingClaim: sonarr-config-v1

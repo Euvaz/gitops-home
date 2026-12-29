@@ -50,27 +50,18 @@ spec:
         ports:
           http:
             port: *port
-    ingress:
+    route:
       main:
-        className: internal
-        annotations:
-          cert-manager.io/cluster-issuer: "internal-ca"
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: "Prowlarr"
-          gethomepage.dev/group: "Media Automation"
-          gethomepage.dev/icon: "prowlarr"
-          gethomepage.dev/description: "An indexer manager/proxy to integrate with your various PVR apps."
-        hosts:
-          - host: &host "prowlarr.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: prowlarr-tls
+        hostnames:
+          - "prowlarr.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     persistence:
       config:
         existingClaim: prowlarr-config-v1

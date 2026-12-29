@@ -46,23 +46,16 @@ spec:
     monitoring:
       enabled: true
       createPrometheusRules: true
-    ingress:
+    route:
       dashboard:
-        ingressClassName: internal
-        annotations:
-          cert-manager.io/cluster-issuer: "internal-ca"
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: "Ceph"
-          gethomepage.dev/group: "Storage"
-          gethomepage.dev/icon: "ceph"
-          gethomepage.dev/description: "Ceph Dashboard."
         host:
-          name: &host "rook.${SECRET_DOMAIN}"
+          name: "rook.${SECRET_DOMAIN}"
           path: /
-        tls:
-          - hosts:
-              - *host
-            secretName: rook-ceph-cluster-tls
+          pathType: PathPrefix
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
     configOverride: |
       [global]
       bdev_enable_discard = true

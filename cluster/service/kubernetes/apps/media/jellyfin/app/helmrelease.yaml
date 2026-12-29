@@ -48,27 +48,18 @@ spec:
         ports:
           http:
             port: 8096
-    ingress:
+    route:
       main:
-        className: internal
-        annotations:
-          cert-manager.io/cluster-issuer: "internal-ca"
-          gethomepage.dev/enabled: "true"
-          gethomepage.dev/name: "Jellyfin"
-          gethomepage.dev/group: "Media Management"
-          gethomepage.dev/icon: "jellyfin"
-          gethomepage.dev/description: "Jellyfin enables you to collect, manage, and stream your media."
-        hosts:
-          - host: &host "jelly.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: jellyfin-tls
+        hostnames:
+          - "jelly.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     persistence:
       config:
         existingClaim: jellyfin-config

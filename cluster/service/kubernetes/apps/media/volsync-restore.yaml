@@ -2,14 +2,14 @@
 apiVersion: volsync.backube/v1alpha1
 kind: ReplicationDestination
 metadata:
-  name: jellyfin-config-v1-dest
+  name: jellyfin-config-dest
   namespace: media
 spec:
   trigger:
     manual: restore-once
   restic:
     repository: jellyfin-restic-secret
-    destinationPVC: jellyfin-config-v1
+    destinationPVC: jellyfin-config
     copyMethod: Direct
 ---
 apiVersion: volsync.backube/v1alpha1

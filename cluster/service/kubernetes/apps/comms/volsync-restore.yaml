@@ -9,5 +9,8 @@ spec:
     manual: restore-once
   restic:
     repository: mumble-restic-secret
+    customCA:
+      secretName: mumble-restic-secret
+      key: ca.crt
     destinationPVC: mumble-config
     copyMethod: Direct

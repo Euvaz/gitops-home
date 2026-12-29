@@ -7,4 +7,3 @@ resources:
   # Flux-Kustomizations
   - ./external-ingresses/ks.yaml
   - ./gateway/ks.yaml
-  - ./nginx/ks.yaml

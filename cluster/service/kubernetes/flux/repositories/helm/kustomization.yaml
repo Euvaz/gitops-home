@@ -10,7 +10,6 @@ resources:
   - ./external-dns.yaml
   - ./fairwinds.yaml
   - ./grafana.yaml
-  - ./ingress-nginx.yaml
   - ./intel.yaml
   - ./jetstack.yaml
   - ./k8s-gateway.yaml

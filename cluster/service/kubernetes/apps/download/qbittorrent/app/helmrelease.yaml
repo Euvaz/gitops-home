@@ -44,7 +44,7 @@ spec:
                 memory: 3707Mi
     service:
       main:
-        nameOverride: "{{ .Release.Name }}"
+        forceRename: "{{ .Release.Name }}"
         controller: main
         ports:
           http:

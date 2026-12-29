@@ -109,10 +109,9 @@ spec:
       enabled: true
     ingress:
       enabled: true
-      ingressClassName: external
+      ingressClassName: internal
       annotations:
         cert-manager.io/cluster-issuer: "internal-ca"
-        external-dns/is-public: "true"
         gethomepage.dev/enabled: "true"
         gethomepage.dev/name: "Grafana"
         gethomepage.dev/group: "Observability"

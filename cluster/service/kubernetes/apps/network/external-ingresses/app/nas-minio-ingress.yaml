@@ -2,36 +2,6 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: nas-minio-console
-  namespace: network
-  annotations:
-    cert-manager.io/cluster-issuer: "letsencrypt-production"
-    gethomepage.dev/enabled: "true"
-    gethomepage.dev/name: "MinIO"
-    gethomepage.dev/group: "Storage"
-    gethomepage.dev/icon: "minio"
-    gethomepage.dev/description: "High Performance, Kubernetes Native Object Storage."
-spec:
-  ingressClassName: external
-  rules:
-    - host: &host-console "minio.scialytic.services"
-      http:
-        paths:
-          - backend:
-              service:
-                name: nas-minio
-                port:
-                  number: 9001
-            path: /
-            pathType: Prefix
-  tls:
-    - hosts:
-        - *host-console
-      secretName: minio-console-tls
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
   name: nas-minio-api
   namespace: network
   annotations:
@@ -62,9 +32,6 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - name: web
-      port: 9001
-      protocol: TCP
     - name: api
       port: 9000
       protocol: TCP
@@ -78,9 +45,6 @@ subsets:
   - addresses:
       - ip: 10.11.0.40
     ports:
-      - name: web
-        port: 9001
-        protocol: TCP
       - name: api
         port: 9000
         protocol: TCP

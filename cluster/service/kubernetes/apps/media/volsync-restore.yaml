@@ -15,19 +15,6 @@ spec:
 apiVersion: volsync.backube/v1alpha1
 kind: ReplicationDestination
 metadata:
-  name: jellyseerr-config-v1-dest
-  namespace: media
-spec:
-  trigger:
-    manual: restore-once
-  restic:
-    repository: jellyseerr-restic-secret
-    destinationPVC: jellyseerr-config-v1
-    copyMethod: Direct
----
-apiVersion: volsync.backube/v1alpha1
-kind: ReplicationDestination
-metadata:
   name: lidarr-config-v1-dest
   namespace: media
 spec:

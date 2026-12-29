@@ -8,6 +8,7 @@ resources:
   - ./intel-device-plugins/ks.yaml
   - ./cilium/ks.yaml
   - ./coredns/ks.yaml
+  - ./gateway-api/ks.yaml
   - ./kubelet-csr-approver/ks.yaml
   - ./metrics-server/ks.yaml
   - ./node-feature-discovery/ks.yaml

@@ -68,20 +68,11 @@ spec:
         urlPrefix: /
         ssl: false
       storage:
-        useAllNodes: false
+        useAllNodes: true
         useAllDevices: false
+        devicePathFilter: "^/dev/disk/by-id/ata-CT1000MX500SSD1_2206E608(FBD9|FB42|FBC9)$"
         config:
           osdsPerDevice: "1"
-        nodes:
-          - name: "talos-mj8-x3q"
-            devices:
-              - name: "/dev/disk/by-id/ata-CT1000MX500SSD1_2206E608FBD9"
-          - name: "talos-1pg-b4y"
-            devices:
-              - name: "/dev/disk/by-id/ata-CT1000MX500SSD1_2206E608FB42"
-          - name: "talos-lc9-djo"
-            devices:
-              - name: "/dev/disk/by-id/ata-CT1000MX500SSD1_2206E608FBC9"
     cephBlockPools:
       - name: ceph-blockpool
         spec:

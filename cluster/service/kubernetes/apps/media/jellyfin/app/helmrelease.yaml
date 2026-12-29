@@ -50,10 +50,9 @@ spec:
             port: 8096
     ingress:
       main:
-        className: external
+        className: internal
         annotations:
           cert-manager.io/cluster-issuer: "internal-ca"
-          external-dns/is-public: "true"
           gethomepage.dev/enabled: "true"
           gethomepage.dev/name: "Jellyfin"
           gethomepage.dev/group: "Media Management"

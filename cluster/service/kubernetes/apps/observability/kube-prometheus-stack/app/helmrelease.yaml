@@ -125,10 +125,10 @@ spec:
             memory: 4Gi
           limits:
             memory: 6002Mi
-      storageSpec:
-        volumeClaimTemplate:
-          spec:
-            storageClassName: "ceph-block"
-            resources:
-              requests:
-                storage: 55Gi
+        storageSpec:
+          volumeClaimTemplate:
+            spec:
+              storageClassName: "ceph-block"
+              resources:
+                requests:
+                  storage: 55Gi

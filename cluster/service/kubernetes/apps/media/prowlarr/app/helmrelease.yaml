@@ -32,12 +32,14 @@ spec:
               tag: 3.2.1.5871@sha256:7c632a95c5a5d131c7df5a448eb022b7d4c0634836bea2196efae24fbdce16dc
             env:
               TZ: "${TIMEZONE}"
-              PROWLARR__INSTANCE_NAME: Prowlarr
-              PROWLARR__PORT: &port 80
-              PROWLARR__LOG_LEVEL: info
-            envFrom:
-              - secretRef:
-                  name: *app
+              PROWLARR__APP__INSTANCENAME: Prowlarr
+              PROWLARR__SERVER__PORT: &port 80
+              PROWLARR__LOG__LEVEL: info
+              PROWLARR__AUTH__APIKEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: *app
+                    key: PROWLARR__API_KEY
             resources:
               requests:
                 cpu: 15m

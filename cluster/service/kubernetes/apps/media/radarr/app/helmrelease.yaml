@@ -34,13 +34,14 @@ spec:
               tag: 7.1.2.11103@sha256:ea10683a300bada07014f0aced845487aeef8b0956e179b9a183bcfcb7c9ef73
             env:
               TZ: "${TIMEZONE}"
-              RADARR__INSTANCE_NAME: Radarr
-              RADARR__PORT: &port 80
-              RADARR__APPLICATION_URL: "https://{{ .Release.Name }}.${SECRET_DOMAIN}"
-              RADARR__LOG_LEVEL: info
-            envFrom:
-              - secretRef:
-                  name: *app
+              RADARR__APP__INSTANCENAME: Radarr
+              RADARR__SERVER__PORT: &port 80
+              RADARR__LOG__LEVEL: info
+              RADARR__AUTH__APIKEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: *app
+                    key: RADARR__API_KEY
             resources:
               requests:
                 cpu: 15m

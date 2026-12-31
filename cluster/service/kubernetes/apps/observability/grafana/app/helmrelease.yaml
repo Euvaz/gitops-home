@@ -10,7 +10,7 @@ spec:
     spec:
       interval: 15m
       chart: grafana
-      version: 15.7.1
+      version: 15.9.0
       sourceRef:
         kind: HelmRepository
         name: grafana

@@ -19,11 +19,25 @@ spec:
   values:
     controllers:
       main:
+        type: cronjob
+        cronjob:
+          schedule: "@daily"
+          timeZone: "${TIMEZONE}"
+        pod:
+          securityContext:
+            runAsUser: 568
+            runAsGroup: 568
+            fsGroup: 568
+            fsGroupChangePolicy: OnRootMismatch
         containers:
           main:
             image:
               repository: ghcr.io/recyclarr/recyclarr
-              tag: 7.5.2@sha256:2550848d43a453f2c6adf3582f2198ac719f76670691d76de0819053103ef2fb
+              tag: 9.3.0@sha256:a6fc5ce8b9597e05d525520812dfc9fad6e589929fc63de714ed3336894601eb
+            args:
+              - recyclarr
+              - sync
+              - --log
             env:
               TZ: "${TIMEZONE}"
             envFrom:
@@ -32,9 +46,9 @@ spec:
             resources:
               requests:
                 cpu: 15m
-                memory: 100Mi
+                memory: 256Mi
               limits:
-                memory: 100Mi
+                memory: 512Mi
     service:
       main:
         controller: main
@@ -49,6 +63,3 @@ spec:
           - path: /config/recyclarr.yml
             subPath: recyclarr.yml
             readOnly: true
-    podAnnotations:
-      configmap.reloader.stakater.com/reload: *app
-      secret.reloader.stakater.com/reload: *app

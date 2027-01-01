@@ -1,12 +1,4 @@
 ---
-apiVersion: v1
-kind: Secret
-metadata:
-  name: pg-cluster-grafana-ca
-  namespace: observability
-data:
-  ca.crt: "${SECRET_INTERNAL_CA_CERT}"
----
 apiVersion: postgres-operator.crunchydata.com/v1beta1
 kind: PostgresCluster
 metadata:
@@ -42,31 +34,3 @@ spec:
     - name: grafana
       databases:
         - grafana
-  backups:
-    pgbackrest:
-      configuration:
-        - secret:
-            name: pg-cluster-grafana-ca
-      restore:
-        enabled: true
-        repoName: repo1
-        options:
-          - --type="immediate"
-          - --set="20240623-060003F"
-      global:
-        archive-push-queue-max: 4GiB
-        repo1-path: /pgbackrest/observability/grafana/repo1
-        repo1-retention-full-type: time
-        repo1-retention-full: "14"
-        repo1-s3-key-secret: ${SECRET_PGO_SECRET_ACCESS_KEY}
-        repo1-s3-key: ${SECRET_PGO_ACCESS_KEY_ID}
-        repo1-s3-uri-style: path
-        repo1-storage-ca-file: /etc/pgbackrest/conf.d/ca.crt
-      repos:
-        - name: repo1
-          schedules:
-            full: 0 */6 * * *
-          s3:
-            bucket: pg-cluster
-            endpoint: s3.${SECRET_DOMAIN}
-            region: us-east-1

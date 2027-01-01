@@ -5,7 +5,7 @@ metadata:
   name: pg-cluster-grafana
   namespace: observability
 spec:
-  postgresVersion: 15
+  postgresVersion: 18
   patroni:
     dynamicConfiguration:
       synchronous_mode: true

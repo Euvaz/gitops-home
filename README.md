@@ -53,7 +53,6 @@ cluster/service/
 ├── kubernetes/
 │   ├── apps/        # Applications, grouped by namespace
 │   ├── bootstrap/   # Resources installed before Flux takes over
-│   ├── components/  # Reusable Kustomize components
 │   └── flux/        # Core Flux configuration
 └── talos/           # SOPS-encrypted Talos Linux configurations
 toolbox/             # Maintenance scripts

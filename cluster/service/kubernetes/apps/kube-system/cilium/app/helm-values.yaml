@@ -7,7 +7,7 @@ bpf:
   masquerade: true
   tproxy: true
 cgroup:
-  automount:
+  autoMount:
     enabled: false
   hostRoot: /sys/fs/cgroup
 cluster:

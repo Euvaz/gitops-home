@@ -55,6 +55,7 @@ metadata:
 spec:
   dependsOn:
     - name: cluster-apps-gateway-api-crds
+    - name: cluster-apps-prometheus-operator-crds
     - name: cluster-apps-rook-ceph-drivers
   path: ./cluster/service/kubernetes/apps/rook-ceph/rook-ceph/cluster
   prune: true

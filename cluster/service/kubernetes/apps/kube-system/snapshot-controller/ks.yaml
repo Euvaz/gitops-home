@@ -5,6 +5,8 @@ metadata:
   name: cluster-apps-snapshot-controller
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: cluster-apps-prometheus-operator-crds
   path: ./cluster/service/kubernetes/apps/kube-system/snapshot-controller/app
   prune: true
   sourceRef:

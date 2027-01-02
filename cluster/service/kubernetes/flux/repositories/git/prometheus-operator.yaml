@@ -1,0 +1,13 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: prometheus-operator
+  namespace: flux-system
+spec:
+  interval: 1h
+  url: https://github.com/prometheus-operator/prometheus-operator
+  ref:
+    tag: v0.96.0
+  sparseCheckout:
+    - example/prometheus-operator-crd

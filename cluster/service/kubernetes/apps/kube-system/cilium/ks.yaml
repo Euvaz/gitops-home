@@ -9,6 +9,7 @@ metadata:
 spec:
   dependsOn:
     - name: cluster-apps-gateway-api-crds
+    - name: cluster-apps-prometheus-operator-crds
   path: ./cluster/service/kubernetes/apps/kube-system/cilium/app
   prune: false
   sourceRef:

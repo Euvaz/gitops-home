@@ -69,10 +69,7 @@ spec:
                 requests:
                   storage: 250Mi
     crds:
-      enabled: true
-      upgradeJob:
-        enabled: true
-        forceConflicts: true
+      enabled: false
     cleanPrometheusOperatorObjectNames: true
     grafana:
       enabled: false

@@ -8,6 +8,7 @@ metadata:
     substitution.flux.home.arpa/enabled: "true"
 spec:
   dependsOn:
+    - name: cluster-apps-prometheus-operator-crds
     - name: cluster-apps-rook-ceph-cluster
   path: ./cluster/service/kubernetes/apps/observability/kube-prometheus-stack/app
   prune: true

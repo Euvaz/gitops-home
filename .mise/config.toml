@@ -5,7 +5,7 @@ SOPS_AGE_KEY_FILE = "{{env.HOME}}/.config/sops/age/keys.txt"
 
 [tools]
 kubectl = "1.36.8"
-talosctl = "1.14.9"
+talosctl = "1.15.0"
 flux2 = "2.10.2"
 helm = "4.3.3"
 helmfile = "1.9.0"

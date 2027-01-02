@@ -29,6 +29,7 @@ spec:
   dependsOn:
     - name: cluster-apps-gateway-api-crds
     - name: cluster-apps-grafana-db
+    - name: cluster-apps-prometheus-operator-crds
   path: ./cluster/service/kubernetes/apps/observability/grafana/app
   prune: true
   sourceRef:

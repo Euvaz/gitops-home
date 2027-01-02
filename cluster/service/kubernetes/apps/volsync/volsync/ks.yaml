@@ -6,6 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+    - name: cluster-apps-prometheus-operator-crds
     - name: cluster-apps-snapshot-controller
   path: ./cluster/service/kubernetes/apps/volsync/volsync/app
   prune: true
